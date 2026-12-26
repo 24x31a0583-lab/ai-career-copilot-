@@ -54,11 +54,12 @@ Do not invent qualifications or experience.
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(response.status).json({
-        error: "Gemini request failed"
-      });
-    }
+  console.error("Gemini API Error:", response.status, data.error?.message);
 
+  return res.status(response.status).json({
+    error: data.error?.message || "Gemini request failed"
+  });
+}
     return res.status(200).json(data);
   } catch (error) {
     return res.status(500).json({
